@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Electronic Store</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#f2f2f2;
+text-align:center;
+}
+
+/* LOGIN PAGE */
+
+#login{
+margin-top:150px;
+}
+
+input{
+padding:10px;
+margin:10px;
+width:220px;
+}
+
+button{
+padding:10px 20px;
+background:#007BFF;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+/* HOME PAGE */
+
+#home{
+display:none;
+}
+
+header{
+background:black;
+color:white;
+padding:15px;
+}
+
+.products{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:30px;
+margin-top:40px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+width:200px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+.card img{
+width:100%;
+}
+
+/* PRODUCT PAGE */
+
+#product{
+display:none;
+margin-top:60px;
+}
+
+#product img{
+width:300px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+
+<div id="login">
+
+<h2>Electronic Store Login</h2>
+
+<input type="text" placeholder="Username"><br>
+
+<input type="password" placeholder="Password"><br>
+
+<button onclick="login()">Login</button>
+
+</div>
+
+
+<!-- HOME PAGE -->
+
+<div id="home">
+
+<header>
+<h1>Electronic Store</h1>
+</header>
+
+<div class="products">
+
+<div class="card">
+<img src="laptop.jpg">
+<h3>Laptop</h3>
+<p>$900</p>
+<button onclick="viewProduct('laptop')">View Product</button>
+</div>
+
+<div class="card">
+<img src="phone.jpg">
+<h3>Smartphone</h3>
+<p>$600</p>
+<button onclick="viewProduct('phone')">View Product</button>
+</div>
+
+<div class="card">
+<img src="watchs.jpg">
+<h3>Smart Watch</h3>
+<p>$120</p>
+<button onclick="viewProduct('watch')">View Product</button>
+</div>
+
+<div class="card">
+<img src="head.jfif">
+<h3>Headphones</h3>
+<p>$80</p>
+<button onclick="viewProduct('headphones')">View Product</button>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- PRODUCT PAGE -->
+
+<div id="product">
+
+<h1>Product Details</h1>
+
+<img id="pImage">
+
+<h2 id="pName"></h2>
+
+<p id="pPrice"></p>
+
+<button>Add to Cart</button>
+
+<br><br>
+
+<button onclick="backHome()">Back to Home</button>
+
+</div>
+
+
+<script>
+
+/* LOGIN */
+
+function login(){
+document.getElementById("login").style.display="none";
+document.getElementById("home").style.display="block";
+}
+
+
+/* VIEW PRODUCT */
+
+function viewProduct(product){
+
+document.getElementById("home").style.display="none";
+document.getElementById("product").style.display="block";
+
+if(product=="laptop"){
+document.getElementById("pImage").src="laptop.jpg";
+document.getElementById("pName").innerText="Gaming Laptop";
+document.getElementById("pPrice").innerText="Price: $900";
+}
+
+if(product=="phone"){
+document.getElementById("pImage").src="phone.jpg";
+document.getElementById("pName").innerText="Smartphone";
+document.getElementById("pPrice").innerText="Price: $600";
+}
+
+if(product=="watch"){
+document.getElementById("pImage").src="watchs.jpg";
+document.getElementById("pName").innerText="Smart Watch";
+document.getElementById("pPrice").innerText="Price: $120";
+}
+
+if(product=="headphones"){
+document.getElementById("pImage").src="head.jfif";
+document.getElementById("pName").innerText="Wireless Headphones";
+document.getElementById("pPrice").innerText="Price: $80";
+}
+
+}
+
+
+/* BACK HOME */
+
+function backHome(){
+document.getElementById("product").style.display="none";
+document.getElementById("home").style.display="block";
+}
+
+</script>
+
+</body>
+</html>
